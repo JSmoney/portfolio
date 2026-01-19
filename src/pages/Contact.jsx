@@ -56,10 +56,13 @@ function Contact() {
 
   return (
     <section
+      className="contact-section scroll-fade"
       style={{
         maxWidth: "1024px",
         margin: "0 auto",
-        padding: "2rem 1rem",
+        padding: "0.75rem",
+        maxHeight: "100vh",
+        overflowY: "auto",
       }}
     >
       <h1
@@ -236,11 +239,16 @@ function Contact() {
             opacity: 0;
           }
 
+          /* Mobile-first: Single column layout */
+          .contact-section {
+            padding: 0.75rem;
+          }
+
           .contact-layout {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-            align-items: start;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: stretch;
           }
 
           .contact-content {
@@ -276,7 +284,7 @@ function Contact() {
           }
 
           .contact-link-item .nes-icon {
-            font-size: 2em !important;
+            font-size: 0.6em !important;
             width: 1em !important;
             height: 1em !important;
             display: inline-block;
@@ -284,8 +292,8 @@ function Contact() {
           }
 
           .social-icon-image {
-            width: 2em;
-            height: 2em;
+            width: 0.6em;
+            height: 0.6em;
             object-fit: cover;
             vertical-align: middle;
             display: block;
@@ -293,10 +301,10 @@ function Contact() {
 
           .nes-icon-placeholder {
             display: inline-block;
-            width: 2em;
-            height: 2em;
-            min-width: 32px;
-            min-height: 32px;
+            width: 0.6em;
+            height: 0.6em;
+            min-width: 10px;
+            min-height: 10px;
             background-color: #000;
             vertical-align: middle;
           }
@@ -312,8 +320,8 @@ function Contact() {
           }
 
           .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
+            display: flex;
+            flex-direction: column;
             gap: 1rem;
           }
 
@@ -332,11 +340,34 @@ function Contact() {
             background-color: var(--crt-bg);
           }
 
-          @media (max-width: 768px) {
+          /* Tablet styles (481px - 767px) */
+          @media (min-width: 481px) {
+            .contact-section {
+              padding: 1rem;
+            }
+
             .contact-layout {
-              display: flex;
-              flex-direction: column;
               gap: 2rem;
+            }
+
+            .form-row {
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 1rem;
+            }
+          }
+
+          /* Desktop styles (≥768px) - Grid layout */
+          @media (min-width: 768px) {
+            .contact-section {
+              padding: 2rem 1rem;
+            }
+
+            .contact-layout {
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 2rem;
+              align-items: start;
             }
 
             .contact-content {
@@ -345,12 +376,6 @@ function Contact() {
 
             .contact-form-section {
               order: 2;
-            }
-
-            .form-row {
-              display: flex;
-              flex-direction: column;
-              gap: 1rem;
             }
           }
         `}</style>

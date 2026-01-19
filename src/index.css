@@ -1,13 +1,20 @@
 /* ===========================
-   NES.css + CRT NEON TYPOGRAPHY
+   FONT IMPORTS (must be before Tailwind)
    =========================== */
-
-/* 1. Import fonts */
 @import url("https://fonts.googleapis.com/css?family=Press+Start+2P&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=VT323&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Aldrich&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&display=swap");
+
+/* ===========================
+   TAILWIND CSS v4
+   =========================== */
+@import "tailwindcss";
+
+/* ===========================
+   NES.css + CRT NEON TYPOGRAPHY
+   =========================== */
 
 /* ===========================
    1. ROOT TOKENS (COLOURS & FONTS)
@@ -26,6 +33,35 @@
   --font-header: "Press Start 2P", "Courier New", monospace;
   --font-body: "VT323", "Roboto Mono", monospace;
   --font-accent: "Orbitron", "Aldrich", system-ui, sans-serif;
+
+  /* Scroll fade */
+  --fade-amount-top: 5%;
+  --fade-amount-bottom: 15%;
+}
+
+
+/* Dark mode */
+.dark {
+  --crt-bg: #0a0f1f;
+  --crt-text: #f9f7f2;
+}
+
+.dark .nes-container {
+  background-color: var(--crt-bg);
+  color: var(--crt-text);
+}
+
+.dark .nes-container.with-title > .title {
+  background-color: var(--crt-bg) !important;
+  color: var(--crt-text);
+}
+
+.dark .btn-8bit {
+  color: #ffffff;
+}
+
+.dark a {
+  color: var(--crt-highlight);
 }
 
 /* ===========================
@@ -43,7 +79,7 @@ html,
 body {
   margin: 0;
   padding: 0;
-  font-family: "Press Start 2P", cursive;
+  font-family: "Press Start 2P", "Courier New", monospace !important;
   font-size: 16px;
   font-weight: 400;
   line-height: 1.5;
@@ -58,10 +94,45 @@ body {
   min-height: 100vh;
 }
 
-/* Optional padding for root/app containers */
+/* Scroll edge fade - applies when container is scrollable */
+.scroll-fade {
+  overflow-y: auto;
+  overflow-x: hidden;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black var(--fade-amount-top),
+    black calc(100% - var(--fade-amount-bottom)),
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black var(--fade-amount-top),
+    black calc(100% - var(--fade-amount-bottom)),
+    transparent
+  );
+}
+
+/* Optional padding for root/app containers - Mobile first */
 main,
 .app-root {
-  padding: 2rem;
+  padding: 1rem;
+}
+
+/* Mobile-first: Increase padding at tablet and above */
+@media (min-width: 481px) {
+  main,
+  .app-root {
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  main,
+  .app-root {
+    padding: 2rem;
+  }
 }
 
 /* Headings use browser-default scale (NES.css behaviour) */
@@ -135,12 +206,24 @@ ol {
   text-align: center;
 }
 
-/* Horizontal row of buttons with gaps */
+/* Horizontal row of buttons with gaps - Mobile first (column) */
 .button-row {
   display: flex;
-  gap: 1rem;
+  flex-direction: column;
+  gap: 0.75rem;
   justify-content: center;
-  align-items: center;
+  align-items: stretch;
+  width: 100%;
+}
+
+/* Switch to row layout at tablet and above */
+@media (min-width: 481px) {
+  .button-row {
+    flex-direction: row;
+    gap: 1rem;
+    align-items: center;
+    width: auto;
+  }
 }
 
 /* Make all buttons in button-row same width, height auto-fits text */
@@ -201,7 +284,7 @@ ol {
   position: relative;
   text-align: center;
   font-size: 15px; /* 50% smaller (was 30px) */
-  padding: 10px; /* 50% smaller (was 20px) */
+  padding: 4px 8px; /* Tighter padding - closer to text */
   font-family: var(--font-header);
   text-decoration: none;
   color: #ffffff;
@@ -426,4 +509,125 @@ ol {
   color: #fff !important;
   box-shadow: 0 0.5em #000000, 0 -0.5em #000000, 0.5em 0 #000000,
     -0.5em 0 #000000 !important;
+}
+
+/* ===========================
+   MOBILE-FIRST RESPONSIVE RULES
+   =========================== */
+
+/* Global mobile rules (≤480px) - Applied by default */
+html {
+  overflow-x: hidden; /* Prevent horizontal scrolling */
+}
+
+body {
+  overflow-x: hidden; /* Prevent horizontal scrolling */
+  width: 100%;
+  max-width: 100vw; /* Ensure body doesn't exceed viewport */
+}
+
+/* Ensure all containers respect viewport width */
+* {
+  max-width: 100%;
+}
+
+/* Images and media responsive by default */
+img,
+video,
+iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Default to column layout for flex containers on mobile */
+.flex-container,
+[style*="display: flex"] {
+  flex-direction: column;
+}
+
+/* Reduce font sizes on mobile */
+@media (max-width: 480px) {
+  html {
+    font-size: 14px; /* Slightly smaller base font */
+  }
+
+  h1 {
+    font-size: 1.5em;
+  }
+
+  h2 {
+    font-size: 1.25em;
+  }
+
+  h3 {
+    font-size: 1.1em;
+  }
+
+  /* Reduce padding and margins globally */
+  main,
+  .app-root,
+  section {
+    padding: 0.75rem;
+  }
+
+  /* Ensure buttons fit on mobile */
+  .btn-8bit {
+    font-size: 12px;
+    padding: 8px 12px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .button-row .btn-8bit {
+    width: 100%;
+  }
+
+  /* Reduce gaps in button rows */
+  .button-row {
+    gap: 0.5rem;
+  }
+
+  /* Ensure NES containers don't overflow */
+  .nes-container {
+    padding: 1rem 0.75rem;
+    margin: 0.5rem 0;
+  }
+
+  /* Reduce list padding */
+  ul,
+  ol {
+    padding-left: 1.25rem;
+  }
+}
+
+/* Tablet styles (481px - 767px) */
+@media (min-width: 481px) and (max-width: 767px) {
+  html {
+    font-size: 15px;
+  }
+
+  main,
+  .app-root,
+  section {
+    padding: 1rem;
+  }
+}
+
+/* Desktop styles (≥768px) - Preserve existing desktop layout */
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+
+  /* Restore desktop flex-direction for rows */
+  .flex-row,
+  [style*="flex-direction: row"] {
+    flex-direction: row;
+  }
+
+  /* Restore desktop grid layouts */
+  .grid-2-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
 }
