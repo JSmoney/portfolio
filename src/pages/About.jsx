@@ -4,193 +4,130 @@ import Badge from "../components/Badge";
 function About() {
   return (
     <section
-      style={{
-        maxWidth: "1024px",
-        margin: "0 auto",
-        padding: "2rem 1rem",
-      }}
+      className="max-w-5xl mx-auto px-3 py-3 md:px-4 md:py-8 scroll-fade"
+      style={{ maxHeight: "100vh", overflowY: "auto" }}
     >
-      <h1
-        className="pixel-pop-in"
-        style={{
-          textAlign: "center",
-          marginBottom: "2rem",
-          fontSize: "2em",
-        }}
-      >
+      <h1 className="pixel-pop-in text-center mb-4 md:mb-8 text-2xl md:text-4xl">
         About Me
       </h1>
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gap: "1.5rem",
-        }}
-        className="about-me-grid"
-      >
-        {/* Top - Bio with Avatar (spans both columns) */}
-        <div
-          className="nes-container with-title about-me-bio"
-          style={{ gridColumn: "span 2" }}
-        >
+      <div className="flex flex-col gap-4 md:gap-6">
+        <div className="nes-container with-title bio-container">
           <p className="title pixel-pop-in">Bio</p>
-          <div
-            style={{
-              display: "flex",
-              gap: "1rem",
-              alignItems: "center",
-            }}
-          >
-            <div style={{ flex: 1 }}>
-              <p
-                className="line-by-line-text"
-                style={{
-                  fontSize: "0.75em",
-                  lineHeight: "1.6",
-                  marginBottom: "1rem",
-                }}
-              >
+
+          <div className="flex flex-col items-center gap-4 md:flex-row md:items-start md:gap-6">
+            {/* Bio Text */}
+            <div className="flex-1">
+              <p className="line-by-line-text text-xs md:text-sm leading-relaxed mb-4">
                 I'm a budding full-stack developer with a growing focus on
                 blockchain and Web3 technologies. I'm largely self-taught
                 through online resources and books, and I'm currently completing
                 the Codecademy Full-Stack Developer pathway to strengthen my
                 core foundations before specialising further in Web3.
               </p>
-              <p
-                className="line-by-line-text"
-                style={{ fontSize: "0.75em", lineHeight: "1.6" }}
-              >
+
+              <p className="line-by-line-text text-xs md:text-sm leading-relaxed">
                 I'm naturally creative and curious, and I built this portfolio
                 as a single home for both my development work and my wider
                 creative projects — a place to share progress, experiments, and
                 ideas as they evolve.
               </p>
             </div>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                minWidth: "250px",
-                minHeight: "250px",
-                flexShrink: 0,
-                backgroundColor: "blue",
-              }}
-            >
+
+            {/* Avatar */}
+            <div className="w-48 aspect-square shrink-0">
               <img
                 src="/avatar/day_avatar.png"
                 alt="Pixel avatar of Jared Cave"
-                style={{
-                  width: "250px",
-                  height: "250px",
-                  objectFit: "contain",
-                }}
+                className="w-full h-full object-contain"
               />
             </div>
           </div>
         </div>
 
-        {/* Bottom Left - Skills */}
-        <div className="nes-container with-title about-me-skills">
-          <p className="title pixel-pop-in">Skills</p>
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "0.5rem",
-              fontSize: "0.75em",
-              justifyContent: "center",
-            }}
-          >
-            {/* Technologies */}
-            <Badge type="tech">JavaScript</Badge>
-            <Badge type="tech">React</Badge>
-            <Badge type="tech">CSS</Badge>
-            <Badge type="tech">Tailwind</Badge>
-            <Badge type="tech">HTML</Badge>
-            <Badge type="tech">Node.js</Badge>
-            <Badge type="tech">Full-stack</Badge>
+        {/* Skills, Recent Studies, and Objectives Row (Desktop) / Stacked (Mobile) */}
+        <div className="flex flex-col md:grid md:grid-cols-2 gap-4 md:gap-6 md:items-start">
+          {/* Left Column: Skills + Recent Studies (Desktop) */}
+          <div className="flex flex-col gap-4 md:gap-6 md:h-full">
             {/* Skills */}
-            <Badge type="skill">UX</Badge>
-            {/* Interpersonal/Business */}
-            <Badge type="interpersonal">Sales</Badge>
-            <Badge type="interpersonal">Recruitment</Badge>
-            <Badge type="interpersonal">Negotiation</Badge>
-            <Badge type="interpersonal">Leadership</Badge>
-          </div>
+            <div className="nes-container with-title flex flex-col">
+              <p className="title pixel-pop-in">Skills</p>
+              <div className="grid grid-cols-3 gap-2 text-xs justify-items-center">
+                <Badge type="tech">JavaScript</Badge>
+                <Badge type="tech">React</Badge>
+                <Badge type="tech">CSS</Badge>
+                <Badge type="tech">Tailwind</Badge>
+                <Badge type="tech">HTML</Badge>
+                <Badge type="tech">Node.js</Badge>
+                <Badge type="tech">Full-stack</Badge>
+                <Badge type="skill">UX</Badge>
+                <Badge type="interpersonal">Sales</Badge>
+                <Badge type="interpersonal">Recruitment</Badge>
+                <Badge type="interpersonal">Negotiation</Badge>
+                <Badge type="interpersonal">Leadership</Badge>
+              </div>
+            </div>
 
-          {/* Recent Studies Section */}
-          <div className="recent-studies-container">
-            <div className="recent-studies-content">
-              <h3 className="recent-studies-title pixel-pop-in">
-                Recent Studies
-              </h3>
-              <div className="study-row">
-                <div className="study-label">
-                  Web3
-                  <br />
-                  Intro
+            {/* Recent Studies */}
+            <div className="nes-container with-title flex flex-col md:flex-1">
+              <p className="title pixel-pop-in">Recent Studies</p>
+              <div className="flex flex-col gap-2 bg-gray-300 p-4 md:flex-1">
+                <div className="grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-2 md:gap-4 items-center">
+                  <div className="text-xs text-center">
+                    Web3
+                    <br />
+                    Intro
+                  </div>
+                  <div className="w-full">
+                    <progress
+                      className="nes-progress w-full h-6"
+                      value="100"
+                      max="100"
+                    ></progress>
+                  </div>
                 </div>
-                <div className="study-progress">
-                  <progress
-                    className="nes-progress"
-                    value="100"
-                    max="100"
-                  ></progress>
+                <div className="grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-2 md:gap-4 items-center">
+                  <div className="text-xs text-center">Full-stack Engineer</div>
+                  <div className="w-full">
+                    <progress
+                      className="nes-progress w-full h-6"
+                      value="41"
+                      max="100"
+                    ></progress>
+                  </div>
                 </div>
-              </div>
-              <div className="study-row">
-                <div className="study-label">Full-stack Engineer</div>
-                <div className="study-progress">
-                  <progress
-                    className="nes-progress"
-                    value="41"
-                    max="100"
-                  ></progress>
-                </div>
-              </div>
-              <div className="study-row">
-                <div className="study-label">UX Designer</div>
-                <div className="study-progress">
-                  <progress
-                    className="nes-progress"
-                    value="19"
-                    max="100"
-                  ></progress>
+                <div className="grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-2 md:gap-4 items-center">
+                  <div className="text-xs text-center">UX Designer</div>
+                  <div className="w-full">
+                    <progress
+                      className="nes-progress w-full h-6"
+                      value="19"
+                      max="100"
+                    ></progress>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
-        {/* Bottom Right - Objectives */}
-        <div className="nes-container with-title about-me-objectives">
-          <p className="title pixel-pop-in">Objectives</p>
-          <p
-            className="line-by-line-text"
-            style={{
-              fontSize: "0.75em",
-              lineHeight: "1.6",
-              marginBottom: "1rem",
-            }}
-          >
-            My current priority is learning through hands on building. I am
-            developing strong foundations in full stack development while
-            exploring how blockchain and Web3 can be applied in practical, real
-            world ways. I am especially drawn to work at the intersection of
-            technology and people, with interests in diversity, inclusion,
-            neurodiversity, and social mobility.
-          </p>
-          <p
-            className="line-by-line-text"
-            style={{ fontSize: "0.75em", lineHeight: "1.6" }}
-          >
-            Over time, my aim is to bring together my career experience gained
-            in data recruitment, my growing development skillset, and my
-            creative instincts to build thoughtful, human centred products while
-            continuing to explore and evolve.
-          </p>
+          {/* Right Column: Objectives (Desktop) */}
+          <div className="nes-container with-title flex flex-col md:h-full">
+            <p className="title pixel-pop-in">Objectives</p>
+            <p className="line-by-line-text text-xs md:text-sm leading-relaxed mb-4">
+              My current priority is learning through hands on building. I am
+              developing strong foundations in full stack development while
+              exploring how blockchain and Web3 can be applied in practical,
+              real world ways. I am especially drawn to work at the intersection
+              of technology and people, with interests in diversity, inclusion,
+              neurodiversity, and social mobility.
+            </p>
+            <p className="line-by-line-text text-xs md:text-sm leading-relaxed">
+              Over time, my aim is to bring together my career experience gained
+              in data recruitment, my growing development skillset, and my
+              creative instincts to build thoughtful, human centred products
+              while continuing to explore and evolve.
+            </p>
+          </div>
         </div>
       </div>
 
@@ -238,74 +175,76 @@ function About() {
             animation-delay: 0.3s;
           }
 
-          .recent-studies-container {
-            margin-top: 1.5rem;
+          .bio-container.with-title > .title {
+            display: table;
+            width: auto;
           }
 
-          .recent-studies-content {
+          /* Mobile Bio Layout */
+          .bio-content-mobile {
             display: flex;
             flex-direction: column;
-            gap: 0.5rem;
-            background-color: #d3d3d3;
-            padding: 1rem;
-            border-radius: 0;
-          }
-
-          .recent-studies-title {
-            text-align: center;
-            margin: 0 0 0.5rem 0;
-            font-size: 0.85em;
-            display: inline-block;
-          }
-
-          .study-row {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 1rem;
             align-items: center;
-            justify-items: center;
           }
 
-          .study-label {
-            font-size: 0.75em;
-            text-align: center;
-            width: 100%;
+          .bio-avatar-mobile {
+            width: 150px;
+            max-width: 200px;
+            aspect-ratio: 1;
+            margin-top: 1rem;
           }
 
-          .study-progress {
-            width: 100%;
-          }
-
-          .study-progress .nes-progress {
-            width: 100%;
-            height: 1.5rem;
-          }
-
-          @media (max-width: 768px) {
-            .study-row {
-              grid-template-columns: 1fr;
-              gap: 0.5rem;
+          /* Desktop Bio Layout - 770px breakpoint */
+          @media (min-width: 770px) {
+            .bio-content-desktop {
+              display: block;
+              position: relative;
+              overflow: hidden;
             }
 
-            .study-label {
-              margin-bottom: 0.25rem;
+            .bio-avatar-desktop {
+              float: right;
+              width: 200px;
+              max-width: 250px;
+              min-width: 200px;
+              aspect-ratio: 1;
+              margin-left: 1.5rem;
+              margin-bottom: 1rem;
+              margin-top: 0;
+              shape-outside: margin-box;
             }
+          }
 
-            .about-me-grid {
-              display: flex !important;
-              flex-direction: column;
+          /* Override Tailwind md breakpoint for 770px */
+          @media (min-width: 770px) {
+            .md\\:grid {
+              display: grid;
+            }
+            .md\\:grid-cols-2 {
+              grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .md\\:grid-cols-\\[1fr_2fr\\] {
+              grid-template-columns: 1fr 2fr;
+            }
+            .md\\:gap-6 {
               gap: 1.5rem;
             }
-            
-            .about-me-grid > *:nth-child(1) {
-              order: 1;
-              grid-column: span 1 !important;
+            .md\\:px-4 {
+              padding-left: 1rem;
+              padding-right: 1rem;
             }
-            .about-me-grid > *:nth-child(2) {
-              order: 2;
+            .md\\:py-8 {
+              padding-top: 2rem;
+              padding-bottom: 2rem;
             }
-            .about-me-grid > *:nth-child(3) {
-              order: 3;
+            .md\\:text-sm {
+              font-size: 0.875rem;
+            }
+            .md\\:text-4xl {
+              font-size: 2.25rem;
+            }
+            .md\\:mb-8 {
+              margin-bottom: 2rem;
             }
           }
         `}</style>

@@ -66,10 +66,8 @@ function Contact() {
       }}
     >
       <h1
-        className="pixel-pop-in"
+        className="pixel-pop-in text-center mb-4 md:mb-8"
         style={{
-          textAlign: "center",
-          marginBottom: "2rem",
           fontSize: "2em",
         }}
       >

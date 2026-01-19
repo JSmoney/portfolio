@@ -85,15 +85,18 @@ function Projects() {
 
   return (
     <section
+      className="projects-section scroll-fade"
       style={{
         maxWidth: "1024px",
         margin: "0 auto",
-        padding: "2rem 1rem",
+        padding: "0.75rem",
+        maxHeight: "100vh",
+        overflowY: "auto",
       }}
     >
       <h1
-        className="pixel-pop-in"
-        style={{ textAlign: "center", marginBottom: "2rem", fontSize: "2em" }}
+        className="pixel-pop-in text-center mb-4 md:mb-8"
+        style={{ fontSize: "2em" }}
       >
         Projects
       </h1>
@@ -243,10 +246,15 @@ function Projects() {
             opacity: 0;
           }
 
+          /* Mobile-first: Single column layout */
+          .projects-section {
+            padding: 0.75rem;
+          }
+
           .projects-layout {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
             align-items: stretch;
           }
 
@@ -318,7 +326,8 @@ function Projects() {
           }
 
           .preview-image {
-            width: 75%;
+            width: 100%;
+            max-width: 300px;
             aspect-ratio: 1;
             background-color: var(--crt-primary);
             border: 2px solid #000;
@@ -327,7 +336,7 @@ function Projects() {
             justify-content: center;
             padding: 0;
             text-align: center;
-            margin: 0 auto 1.5rem;
+            margin: 0 auto 1rem;
             position: relative;
             overflow: hidden;
           }
@@ -370,19 +379,39 @@ function Projects() {
             font-size: 0.75em;
           }
 
-          @media (max-width: 768px) {
+          /* Tablet styles (481px - 767px) */
+          @media (min-width: 481px) {
+            .projects-section {
+              padding: 1rem;
+            }
+
             .projects-layout {
-              display: flex;
-              flex-direction: column;
               gap: 2rem;
             }
 
-            .left-column {
-              order: 1;
+            .preview-image {
+              width: 75%;
+              max-width: 400px;
+              margin: 0 auto 1.5rem;
+            }
+          }
+
+          /* Desktop styles (≥768px) - Grid layout */
+          @media (min-width: 768px) {
+            .projects-section {
+              padding: 2rem 1rem;
             }
 
-            .preview-container {
-              order: 2;
+            .projects-layout {
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 2rem;
+              align-items: stretch;
+            }
+
+            .preview-image {
+              width: 75%;
+              max-width: none;
             }
           }
         `}</style>

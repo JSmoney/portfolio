@@ -44,9 +44,8 @@ function Home() {
       >
         {/* Main Title */}
         <h1
-          className="pixel-pop-in home-title"
+          className="pixel-pop-in home-title mb-4 md:mb-8"
           style={{
-            margin: 0,
             fontSize: "2.5rem",
             lineHeight: "1.2",
             whiteSpace: "nowrap",
