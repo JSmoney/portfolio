@@ -75,7 +75,7 @@ function Home() {
         <div
           className="button-row home-buttons"
           style={{
-            marginTop: "0.5rem",
+            marginTop: "0",
             width: "100%",
             maxWidth: "100%",
             marginBottom: "0",
@@ -158,6 +158,11 @@ function Home() {
           padding: 1rem;
           gap: 1.5rem;
           padding-bottom: 0;
+        }
+
+        /* Make sure the title doesn't add extra margin so gap controls spacing */
+        .home-title {
+          margin: 0;
         }
 
         .home-title {
@@ -255,10 +260,26 @@ function Home() {
           }
 
           .home-buttons {
-            gap: 1em;
+            /* When buttons are horizontal (desktop), increase spacing */
+            gap: 2em;
             flex-direction: row;
             justify-content: center;
             align-items: center;
+          }
+
+          /* Center home content vertically at desktop and nudge title slightly lower */
+          .home-content {
+            /* Make the content take a large portion of the viewport and center children */
+            min-height: 60vh;
+            justify-content: center;
+            padding-bottom: 0;
+            /* Nudge the whole content up slightly using margin instead of transform */
+            margin-top: -5vh;
+          }
+
+          /* Nudge the title slightly lower for visual balance */
+          .home-title {
+            margin-top: 0.5rem;
           }
 
           .home-buttons .btn-8bit {

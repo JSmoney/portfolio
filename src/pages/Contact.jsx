@@ -56,18 +56,21 @@ function Contact() {
 
   return (
     <section
-      className="contact-section scroll-fade"
+      className="contact-section scroll-fade unified-page-layout"
       style={{
         maxWidth: "1024px",
         margin: "0 auto",
-        padding: "0.75rem",
+        padding: "2rem 1rem",
+        // ...existing code...
         maxHeight: "100vh",
         overflowY: "auto",
       }}
     >
       <h1
-        className="pixel-pop-in text-center mb-4 md:mb-8"
+        className="pixel-pop-in"
         style={{
+          textAlign: "center",
+          marginBottom: "2rem",
           fontSize: "2em",
         }}
       >
@@ -105,13 +108,14 @@ function Contact() {
                       src={link.iconPath}
                       alt={link.name}
                       className="social-icon-image pixel-pop-in"
+                      style={{ width: '1em', height: '1em', objectFit: 'contain', verticalAlign: '-0.125em', display: 'inline-block', marginRight: '0.5em' }}
                     />
                   ) : link.iconType === "placeholder" ? (
                     <span className="nes-icon-placeholder pixel-pop-in"></span>
                   ) : (
                     <i className={`nes-icon ${link.iconType} pixel-pop-in`}></i>
                   )}
-                  <span>{link.name}</span>
+                  <span style={{ verticalAlign: 'middle' }}>{link.name}</span>
                 </a>
               ))}
             </div>
@@ -290,11 +294,12 @@ function Contact() {
           }
 
           .social-icon-image {
-            width: 0.6em;
-            height: 0.6em;
-            object-fit: cover;
-            vertical-align: middle;
-            display: block;
+            width: 1.5em;
+            height: 1.5em;
+            object-fit: contain;
+            vertical-align: -0.125em;
+            display: inline-block;
+            margin-right: 0.5em;
           }
 
           .nes-icon-placeholder {

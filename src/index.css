@@ -40,28 +40,64 @@
 }
 
 
-/* Dark mode */
+/* Dark mode - Vibrant neon palette */
 .dark {
-  --crt-bg: #0a0f1f;
-  --crt-text: #f9f7f2;
+  --crt-bg: #0d0d0d;
+  --crt-text: #ffffff;
+  --dark-accent-1: #00ff85; /* Neon green */
+  --dark-accent-2: #1e90ff; /* Electric blue */
 }
 
 .dark .nes-container {
   background-color: var(--crt-bg);
   color: var(--crt-text);
+  border-color: #808080 !important;
 }
 
 .dark .nes-container.with-title > .title {
   background-color: var(--crt-bg) !important;
-  color: var(--crt-text);
-}
-
-.dark .btn-8bit {
   color: #ffffff;
 }
 
+.dark .btn-8bit {
+  color: var(--crt-text);
+  background: var(--crt-primary);
+  box-shadow: inset -4px -4px 0 0 rgba(0, 0, 0, 0.35);
+}
+
+.dark .btn-8bit:hover,
+.dark .btn-8bit:focus {
+  opacity: 0.7;
+  transform: none !important;
+  cursor: pointer;
+}
+
 .dark a {
-  color: var(--crt-highlight);
+  color: var(--dark-accent-1);
+}
+
+.dark a:hover {
+  color: var(--dark-accent-2);
+}
+
+.dark .navbar {
+  background-color: var(--crt-bg) !important;
+  border-bottom-color: #808080 !important;
+}
+
+.dark .nes-input,
+.dark input {
+  background-color: #333333 !important;
+  color: var(--crt-text) !important;
+  border-color: #ffffff !important;
+}
+
+.dark a {
+  color: #ffffff;
+}
+
+.dark a:hover {
+  color: #ffffff;
 }
 
 /* ===========================
@@ -229,14 +265,15 @@ ol {
    =========================== */
 
 .nes-container.with-title > .title {
-  display: inline-block;
+  display: table;
   padding: 0 0.5rem;
   margin: -1.8rem 0 1rem;
   font-size: 1rem;
   background-color: var(--crt-bg);
   font-weight: 600; /* simulated bold */
-  width: fit-content;
-  max-width: 100%;
+  width: auto;
+  text-shadow: none !important;
+  filter: none !important;
 }
 
 /* Use CRT background for light (non-dark) containers */
@@ -287,10 +324,11 @@ ol {
 /* Hover */
 .btn-8bit:hover,
 .btn-8bit:focus {
-  background: color-mix(in srgb, var(--crt-primary) 85%, black);
-  box-shadow: inset -6px -6px 0 0 rgba(0, 0, 0, 0.45);
+  opacity: 0.7;
   color: #ffffff;
   text-decoration: none;
+  pointer-events: auto;
+  cursor: pointer;
 }
 
 /* Pressed */
@@ -618,4 +656,25 @@ iframe {
     display: grid;
     grid-template-columns: 1fr 1fr;
   }
+}
+/* ===========================
+   CURSOR STYLES
+   =========================== */
+
+/* === NES Cursor Size Override === */
+
+/* Default cursor */
+html, body {
+  cursor: url("https://unpkg.com/nes.css@latest/assets/cursor.png") 8 0, auto !important;
+}
+
+/* Hover / clickable cursor */
+a,
+button,
+[role="button"],
+.btn-8bit,
+.category-item,
+.project-item,
+.clickable-title {
+  cursor: url("https://unpkg.com/nes.css@latest/assets/cursor-click.png") 8 0, pointer !important;
 }

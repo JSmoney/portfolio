@@ -85,18 +85,23 @@ function Projects() {
 
   return (
     <section
-      className="projects-section scroll-fade"
+      className="projects-section scroll-fade unified-page-layout"
       style={{
         maxWidth: "1024px",
         margin: "0 auto",
-        padding: "0.75rem",
+        padding: "2rem 1rem",
+        // ...existing code...
         maxHeight: "100vh",
         overflowY: "auto",
       }}
     >
       <h1
-        className="pixel-pop-in text-center mb-4 md:mb-8"
-        style={{ fontSize: "2em" }}
+        className="pixel-pop-in"
+        style={{
+          textAlign: "center",
+          marginBottom: "2rem",
+          fontSize: "2em",
+        }}
       >
         Projects
       </h1>
@@ -293,6 +298,14 @@ function Projects() {
             padding: 0;
             margin: 0;
             line-height: 1.6;
+            transition: opacity 0.2s ease;
+          }
+
+          .category-item:hover,
+          .project-item:hover {
+            opacity: 0.7;
+            transform: none !important;
+            cursor: pointer;
           }
 
           .pixel-arrow {
@@ -344,7 +357,7 @@ function Projects() {
           .select-project-text {
             font-size: 0.9375em;
             color: #fff;
-            text-shadow: 2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000;
+            text-shadow: none;
             animation: slowFlash 2s ease-in-out infinite;
           }
 
@@ -381,7 +394,7 @@ function Projects() {
 
           /* Tablet styles (481px - 767px) */
           @media (min-width: 481px) {
-            .projects-section {
+            .projects-section { 
               padding: 1rem;
             }
 
